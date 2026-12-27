@@ -118,11 +118,11 @@ export default function BaselineResponses() {
         label: 'Sending request to model',
         status: 'in-progress',
         timestamp: Date.now(),
-        data: { model: 'gpt-5', messageCount: newMessages.length },
+        data: { model: 'gpt-4o', messageCount: newMessages.length },
       })
 
       let response = await client.responses.create({
-        model: 'gpt-5',
+        model: 'gpt-4o',
         instructions: 'You have access to the calculate_tip tool to compute tip amounts. Use this tool when the user asks for tip calculations. Always call the appropriate tool before providing your response.',
         tools,
         input: newMessages.map((msg) => ({
@@ -241,7 +241,7 @@ export default function BaselineResponses() {
         const secondDone = trace('second-request', 'Sending function results to model', { inputItemCount: inputList.length })
 
         response = await client.responses.create({
-          model: 'gpt-5',
+          model: 'gpt-4o',
           instructions: 'You have access to the calculate_tip tool to compute tip amounts. Use this tool when the user asks for tip calculations. Always call the appropriate tool before providing your response.',
           tools,
           input: inputList,

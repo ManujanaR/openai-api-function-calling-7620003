@@ -87,7 +87,7 @@ export default function Lesson06Responses() {
       })
 
       // Mark the streaming request in the trace panel
-      pushTrace({ id: 'stream-request', label: 'Streaming response…', status: 'in-progress', timestamp: Date.now(), data: { model: 'gpt-5', messageCount: newMessages.length } })
+      pushTrace({ id: 'stream-request', label: 'Streaming response…', status: 'in-progress', timestamp: Date.now(), data: { model: 'gpt-4o', messageCount: newMessages.length } })
 
       /**
        * Create a streaming request by setting `stream: true`.
@@ -97,7 +97,7 @@ export default function Lesson06Responses() {
        * Events reference: https://platform.openai.com/docs/api-reference/responses-streaming
        */
       const stream = await client.responses.create({
-        model: 'gpt-5',
+        model: 'gpt-4o',
         tools,
         instructions:
           'You have access to the OpenAI developer docs MCP server. ' +

@@ -46,12 +46,12 @@ export default function BaselineResponses() {
         dangerouslyAllowBrowser: true, // Note: In production, use a backend proxy
       })
 
-      const done = trace('request', 'Sending request to model', { model: 'gpt-5', messageCount: newMessages.length })
+      const done = trace('request', 'Sending request to model', { model: 'gpt-4o', messageCount: newMessages.length })
 
       // Call OpenAI Responses API
       // See: https://platform.openai.com/docs/api-reference/responses/create
       const response = await client.responses.create({
-        model: 'gpt-5',
+        model: 'gpt-4o',
         input: newMessages.map((msg) => ({
           role: msg.role as 'user' | 'assistant',
           content: msg.content,

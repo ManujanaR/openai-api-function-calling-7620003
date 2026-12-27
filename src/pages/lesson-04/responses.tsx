@@ -73,7 +73,7 @@ export default function Lesson04Responses() {
         dangerouslyAllowBrowser: true, // Note: In production, use a backend proxy
       })
 
-      const done = trace('web-search-request', 'Sending request with possible `web_search` tool', { model: 'gpt-5', messageCount: newMessages.length })
+      const done = trace('web-search-request', 'Sending request with possible `web_search` tool', { model: 'gpt-4o', messageCount: newMessages.length })
 
       /**
        * Make the request with the web_search built-in tool.
@@ -86,7 +86,7 @@ export default function Lesson04Responses() {
        * alongside the assistant message).
        */
       const response = await client.responses.create({
-        model: 'gpt-5',
+        model: 'gpt-4o',
         tools,
         instructions:
           'Use the web_search tool only when the user asks about general knowledge or current events. ' +

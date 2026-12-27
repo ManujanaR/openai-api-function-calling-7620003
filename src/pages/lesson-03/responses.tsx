@@ -196,11 +196,11 @@ export default function Lesson03Responses() {
         label: 'Sending request to model',
         status: 'in-progress',
         timestamp: Date.now(),
-        data: { model: 'gpt-5', messageCount: newMessages.length },
+        data: { model: 'gpt-4o', messageCount: newMessages.length },
       })
 
       let response = await client.responses.create({
-        model: 'gpt-5',
+        model: 'gpt-4o',
         instructions:
           `You have access to geocode_location and get_current_weather tools. 
           When the user asks about weather in a new location:
@@ -337,7 +337,7 @@ export default function Lesson03Responses() {
         const followupDone = trace(`round-${roundNumber}-followup`, `Sending round ${roundNumber} results to model`, { inputItemCount: inputList.length })
 
         response = await client.responses.create({
-          model: 'gpt-5',
+          model: 'gpt-4o',
           instructions:
             'You have access to geocode_location and get_current_weather tools. ' +
             'When the user asks about weather, first use geocode_location to get coordinates, ' +
