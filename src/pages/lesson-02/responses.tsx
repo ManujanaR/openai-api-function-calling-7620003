@@ -125,11 +125,11 @@ export default function Lesson02Responses() {
         label: 'Sending request to model',
         status: 'in-progress',
         timestamp: Date.now(),
-        data: { model: 'gpt-5', messageCount: newMessages.length },
+        data: { model: 'gpt-4o', messageCount: newMessages.length },
       })
 
       let response = await client.responses.create({
-        model: 'gpt-5',
+        model: 'gpt-4o',
         instructions:
           'You have access to the geocode_location tool to look up coordinates. Use this tool when the user asks about the location, coordinates, or position of a place. Always call the tool before providing your response.',
         tools,
@@ -254,7 +254,7 @@ export default function Lesson02Responses() {
         const secondDone = trace('second-request', 'Sending function results to model', { inputItemCount: inputList.length })
 
         response = await client.responses.create({
-          model: 'gpt-5',
+          model: 'gpt-4o',
           instructions:
             'You have access to the geocode_location tool to look up coordinates. Use this tool when the user asks about the location, coordinates, or position of a place. Always call the tool before providing your response.',
           tools,
